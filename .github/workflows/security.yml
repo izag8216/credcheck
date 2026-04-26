@@ -1,0 +1,32 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * 0"
+
+jobs:
+  credcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run credcheck scan
+        run: |
+          pip install credcheck
+          credcheck scan . --severity high --format json --output security-report.json
+
+      - name: Upload security report
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: security-report.json
+
+      - name: Fail on secrets found
+        if: success() && github.event_name == 'push'
+        run: |
+          if [ -s security-report.json ]; then
+            echo "Secrets detected! Check the security report."
+            exit 1
+          fi

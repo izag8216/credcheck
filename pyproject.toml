@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credcheck"
+version = "0.1.0"
+description = "Local secret scanner for detecting leaked credentials in your codebase"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "izag8216", email = "izag8216@example.com"}
+]
+keywords = ["security", "secrets", "scanner", "api-key", "credentials", "detection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing :: Security",
+    "Topic :: System :: Systems Administration",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+credcheck = "credcheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/izag8216/credcheck"
+Repository = "https://github.com/izag8216/credcheck"
+Issues = "https://github.com/izag8216/credcheck/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

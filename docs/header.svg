@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DC143C"/>
+      <stop offset="50%" stop-color="#B22234"/>
+      <stop offset="100%" stop-color="#8B0000"/>
+    </linearGradient>
+    <linearGradient id="keyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="50%" stop-color="#FFA500"/>
+      <stop offset="100%" stop-color="#FF8C00"/>
+    </linearGradient>
+    <linearGradient id="innerGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF4500" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="200" fill="#1a1a2e"/>
+
+  <!-- Decorative circuit lines -->
+  <g stroke="#DC143C" stroke-width="1" fill="none" opacity="0.3">
+    <path d="M 0 50 L 80 50 L 100 70 L 130 70"/>
+    <path d="M 400 150 L 320 150 L 300 130 L 270 130"/>
+    <path d="M 50 0 L 50 40 L 70 60"/>
+    <path d="M 350 200 L 350 160 L 330 140"/>
+  </g>
+
+  <!-- Shield body -->
+  <path d="M 200 20
+           L 280 40
+           Q 310 50 320 80
+           L 320 130
+           Q 320 160 280 180
+           L 200 200
+           L 120 180
+           Q 80 160 80 130
+           L 80 80
+           Q 90 50 120 40
+           Z"
+        fill="url(#shieldGrad)"
+        stroke="#FF6347"
+        stroke-width="2"
+        filter="url(#glow)"/>
+
+  <!-- Shield inner border -->
+  <path d="M 200 35
+           L 265 52
+           Q 290 60 298 85
+           L 298 125
+           Q 298 150 265 167
+           L 200 185
+           L 135 167
+           Q 102 150 102 125
+           L 102 85
+           Q 110 60 135 52
+           Z"
+        fill="url(#innerGlow)"
+        stroke="#FF7F7F"
+        stroke-width="1"
+        opacity="0.5"/>
+
+  <!-- Key icon -->
+  <g transform="translate(200, 100)" filter="url(#glow)">
+    <!-- Key bow (circular part) -->
+    <circle cx="-30" cy="0" r="22" fill="none" stroke="url(#keyGrad)" stroke-width="6"/>
+    <circle cx="-30" cy="0" r="10" fill="#1a1a2e"/>
+
+    <!-- Key shaft -->
+    <rect x="-10" y="-5" width="70" height="10" rx="2" fill="url(#keyGrad)"/>
+
+    <!-- Key teeth -->
+    <rect x="35" y="5" width="8" height="15" rx="1" fill="url(#keyGrad)"/>
+    <rect x="50" y="5" width="6" height="12" rx="1" fill="url(#keyGrad)"/>
+    <rect x="20" y="5" width="5" height="10" rx="1" fill="url(#keyGrad)"/>
+
+    <!-- Key bow inner detail -->
+    <circle cx="-30" cy="0" r="5" fill="url(#keyGrad)"/>
+  </g>
+
+  <!-- Scan lines on shield -->
+  <g stroke="#FFD700" stroke-width="1" opacity="0.4">
+    <line x1="130" y1="80" x2="150" y2="80"/>
+    <line x1="130" y1="95" x2="160" y2="95"/>
+    <line x1="130" y1="110" x2="155" y2="110"/>
+    <line x1="130" y1="125" x2="165" y2="125"/>
+    <line x1="130" y1="140" x2="150" y2="140"/>
+  </g>
+
+  <!-- Corner accents -->
+  <g fill="#FFD700" opacity="0.6">
+    <circle cx="30" cy="30" r="3"/>
+    <circle cx="370" cy="30" r="3"/>
+    <circle cx="30" cy="170" r="3"/>
+    <circle cx="370" cy="170" r="3"/>
+  </g>
+
+  <!-- Highlight on shield top -->
+  <ellipse cx="200" cy="55" rx="40" ry="10" fill="white" opacity="0.1"/>
+</svg>
